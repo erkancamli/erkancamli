@@ -100,6 +100,16 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 
 * [Two false claims, one accepted batch](https://github.com/erkancamli/erkancamli/blob/main/writeups/jolt-batch-opening-binding.md): a Fiat-Shamir contract gap in Jolt's batch openings, how I built the forgery through the public API, and why the maintainers fixed the contract instead of the transcript
 
+**Write-ups**
+
+
+Longer looks at some of these, in [writeups/](writeups/):
+
+* [Two false claims, one accepted batch](writeups/jolt-batch-opening-binding.md): a Fiat-Shamir contract gap in Jolt's batch openings (a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864))
+* [Verifying a signature is not the same as pinning it](writeups/binius64-rs256-signature-malleability.md): RSA signature malleability in a binius64 circuit (binius-zk/binius64 [#2483](https://github.com/binius-zk/binius64/pull/2483))
+* [The bound check that overflowed at the top dimension](writeups/binius64-subspace-index-shift-overflow.md): a shift bug in binius64's subspace indexing (binius-zk/binius64 [#2482](https://github.com/binius-zk/binius64/pull/2482))
+
+
 **Things I built**
 
 * [Gossip Siege](https://github.com/erkancamli/gossip-siege): fan made tower defense game for the Optimum community, where coded shields only break under independent shards. [gossipsiege.xyz](https://gossipsiege.xyz)
