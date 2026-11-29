@@ -2,6 +2,12 @@
 
 Longer looks at some of the bugs I have found and fixed, each one traced from the promise the code made to the test that broke it. The pattern is almost always the same: a doc, a spec, or a sibling implementation states an invariant, and the code quietly does not keep it.
 
+## [A voucher the verifier accepts and the contract cannot: ECDSA malleability across the x402 batch-settlement SDKs](x402-voucher-ecdsa-malleability.md)
+
+*x402 [GHSA-5cgh-j82v-jvrj](https://github.com/x402-foundation/x402/security/advisories/GHSA-5cgh-j82v-jvrj) (Moderate, CWE-347), fixed in [#4316](https://github.com/x402-foundation/x402/pull/4316).*
+
+The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs accepted signatures the on-chain contract cannot recover (high-s or `v = 0/1`), so a payer could be served and leave the receiver with a voucher whose claim reverts. One such voucher also bricked the whole claim batch. The fix requires the contract-recoverable canonical form (65 bytes, `s <= n/2`, `v` in `{27, 28}`) in all three SDKs.
+
 ## [Two false claims, one accepted batch: a Fiat-Shamir contract gap in Jolt's batch openings](jolt-batch-opening-binding.md)
 
 *a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864), resolved by [#1937](https://github.com/a16z/jolt/pull/1937).*
