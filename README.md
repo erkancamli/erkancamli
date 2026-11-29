@@ -98,17 +98,10 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 
 **Writing**
 
+* [A voucher the verifier accepts and the contract cannot](https://github.com/erkancamli/erkancamli/blob/main/writeups/x402-voucher-ecdsa-malleability.md): ECDSA malleability across the x402 batch-settlement SDKs, how an off-chain verifier that accepted high-s and v = 0/1 drifted from the on-chain contract and left receivers with unclaimable vouchers
 * [Two false claims, one accepted batch](https://github.com/erkancamli/erkancamli/blob/main/writeups/jolt-batch-opening-binding.md): a Fiat-Shamir contract gap in Jolt's batch openings, how I built the forgery through the public API, and why the maintainers fixed the contract instead of the transcript
-
-**Write-ups**
-
-
-Longer looks at some of these, in [writeups/](writeups/):
-
-* [Two false claims, one accepted batch](writeups/jolt-batch-opening-binding.md): a Fiat-Shamir contract gap in Jolt's batch openings (a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864))
-* [Verifying a signature is not the same as pinning it](writeups/binius64-rs256-signature-malleability.md): RSA signature malleability in a binius64 circuit (binius-zk/binius64 [#2483](https://github.com/binius-zk/binius64/pull/2483))
-* [The bound check that overflowed at the top dimension](writeups/binius64-subspace-index-shift-overflow.md): a shift bug in binius64's subspace indexing (binius-zk/binius64 [#2482](https://github.com/binius-zk/binius64/pull/2482))
-
+* [Verifying a signature is not the same as pinning it](https://github.com/erkancamli/erkancamli/blob/main/writeups/binius64-rs256-signature-malleability.md): RSA signature malleability in a binius64 circuit, where the RS256 verifier skipped the modulus bound that the exponentiation could not see
+* [The bound check that overflowed at the top dimension](https://github.com/erkancamli/erkancamli/blob/main/writeups/binius64-subspace-index-shift-overflow.md): a shift bug in binius64's subspace indexing, where the guard itself overflowed at the one dimension it was meant to allow
 
 **Things I built**
 
