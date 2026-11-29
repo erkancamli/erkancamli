@@ -1,0 +1,21 @@
+# Write-ups
+
+Longer looks at some of the bugs I have found and fixed, each one traced from the promise the code made to the test that broke it. The pattern is almost always the same: a doc, a spec, or a sibling implementation states an invariant, and the code quietly does not keep it.
+
+## [Two false claims, one accepted batch: a Fiat-Shamir contract gap in Jolt's batch openings](jolt-batch-opening-binding.md)
+
+*a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864), resolved by [#1937](https://github.com/a16z/jolt/pull/1937).*
+
+A batch-opening API documented that it binds the commitments to the transcript; the code bound only the claimed values. Through the public API alone I could fix the values, compute the Fiat-Shamir challenge, and then choose polynomials so the verifier accepted two false claims. It was not exploitable in the full zkVM, and I led with that; the maintainers kept the transcript and rewrote the contract so the precondition is now written down.
+
+## [Verifying a signature is not the same as pinning it: RSA malleability in a binius64 circuit](binius64-rs256-signature-malleability.md)
+
+*binius-zk/binius64 [#2483](https://github.com/binius-zk/binius64/pull/2483), merged.*
+
+The RS256 circuit checked `signature^65537 mod modulus` but never that the signature was below the modulus. Modular exponentiation only pins the signature modulo the modulus, so every representative `s + k·N` that still fit the 256-byte field verified too: textbook RSA signature malleability, reproduced inside a proof. One constraint, mirroring RFC 8017's own precondition, closed it.
+
+## [The bound check that overflowed at the top dimension: a shift bug in binius64's subspace indexing](binius64-subspace-index-shift-overflow.md)
+
+*binius-zk/binius64 [#2482](https://github.com/binius-zk/binius64/pull/2482), merged.*
+
+`BinarySubspace::get` guarded itself with `assert!(index < 1 << dim)`. At `dim == usize::BITS` the guard computed `1 << 64` and overflowed, so the method panicked on the one dimension where every index is trivially in range. A short-circuit before the shift fixed it, and the careful version was already next door in `element_at`.
