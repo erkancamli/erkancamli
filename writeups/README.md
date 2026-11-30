@@ -8,6 +8,12 @@ Longer looks at some of the bugs I have found and fixed, each one traced from th
 
 The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs accepted signatures the on-chain contract cannot recover (high-s or `v = 0/1`), so a payer could be served and leave the receiver with a voucher whose claim reverts. One such voucher also bricked the whole claim batch. The fix requires the contract-recoverable canonical form (65 bytes, `s <= n/2`, `v` in `{27, 28}`) in all three SDKs.
 
+## [Skipped by the canonical chain, missing from the API: non-canonical headers in Lodestar's getBlockHeaders](lodestar-getblockheaders-skipped-slot.md)
+
+*ChainSafe/lodestar [#10646](https://github.com/ChainSafe/lodestar/pull/10646), merged.*
+
+`/eth/v1/beacon/headers` marks each header `canonical: true` or `false`, but it only returned a non-canonical block when the canonical chain had a block at the same slot. A one-slot reorg of a late block leaves exactly that slot empty, so the orphaned block, still in fork choice, never came back from either the `parent_root` or the `slot` query. The same path also returned the finalized block twice. The fix returns every fork choice block and treats a missing canonical block as "not canonical".
+
 ## [Two false claims, one accepted batch: a Fiat-Shamir contract gap in Jolt's batch openings](jolt-batch-opening-binding.md)
 
 *a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864), resolved by [#1937](https://github.com/a16z/jolt/pull/1937).*
