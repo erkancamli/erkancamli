@@ -8,6 +8,18 @@ Longer looks at some of the bugs I have found and fixed, each one traced from th
 
 The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs accepted signatures the on-chain contract cannot recover (high-s or `v = 0/1`), so a payer could be served and leave the receiver with a voucher whose claim reverts. One such voucher also bricked the whole claim batch. The fix requires the contract-recoverable canonical form (65 bytes, `s <= n/2`, `v` in `{27, 28}`) in all three SDKs.
 
+## [Masked, not rejected: 2^256 packed as zero in go-ethereum's ABI encoder](go-ethereum-abi-uint-overflow.md)
+
+*ethereum/go-ethereum [#35972](https://github.com/ethereum/go-ethereum/pull/35972), merged.*
+
+`accounts/abi` packed a `*big.Int` for a `uint` parameter by masking it to 256 bits. Negative values were already rejected, but `2^256` and above were silently reduced modulo `2^256`, so a binding call could encode `0` instead of failing. One `BitLen() > 256` check, mirroring the existing negative-value check, closed it; the PR explains why the bound is the 256-bit word and not the declared `uintN`.
+
+## [One commission, three answers: SIMD-0291 basis points across Solana's JavaScript SDKs](solana-commission-bps.md)
+
+*solana-foundation/solana-web3.js [#4073](https://github.com/solana-foundation/solana-web3.js/pull/4073) and [#4074](https://github.com/solana-foundation/solana-web3.js/pull/4074), anza-xyz/kit [#2186](https://github.com/anza-xyz/kit/pull/2186), all merged.*
+
+Following a validator's basis-point commission from Agave to a web3.js caller turned up three gaps: Kit upcast `commissionBps` to a `bigint` and left it out of the types, web3.js dropped it from block and transaction rewards, and web3.js rounded the legacy percent down where Agave rounds up, so two of its own APIs disagreed by one percent.
+
 ## [Skipped by the canonical chain, missing from the API: non-canonical headers in Lodestar's getBlockHeaders](lodestar-getblockheaders-skipped-slot.md)
 
 *ChainSafe/lodestar [#10646](https://github.com/ChainSafe/lodestar/pull/10646), merged.*
