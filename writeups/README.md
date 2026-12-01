@@ -14,6 +14,12 @@ The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs acc
 
 `/eth/v1/beacon/headers` marks each header `canonical: true` or `false`, but it only returned a non-canonical block when the canonical chain had a block at the same slot. A one-slot reorg of a late block leaves exactly that slot empty, so the orphaned block, still in fork choice, never came back from either the `parent_root` or the `slot` query. The same path also returned the finalized block twice. The fix returns every fork choice block and treats a missing canonical block as "not canonical".
 
+## [One opcode nobody checked: MISC-MEM decoding in Jolt's tracer and program image](jolt-misc-mem-fence-decode.md)
+
+*a16z/jolt [#1902](https://github.com/a16z/jolt/pull/1902), merged.*
+
+RISC-V's MISC-MEM opcode carries `FENCE`, `FENCE.I`, the cache-block instructions and reserved encodings, told apart by `funct3`. Both of Jolt's decoders mapped the whole opcode to `FENCE` without looking at it, so the tracer's `Result`-returning `decode` panicked on `fence.i` in debug builds and silently no-opped it in release, and the program image admitted reserved words as no-op rows. Every other opcode already rejected out-of-profile encodings; the fix makes this one match.
+
 ## [Two false claims, one accepted batch: a Fiat-Shamir contract gap in Jolt's batch openings](jolt-batch-opening-binding.md)
 
 *a16z/jolt [#1864](https://github.com/a16z/jolt/issues/1864), resolved by [#1937](https://github.com/a16z/jolt/pull/1937).*
