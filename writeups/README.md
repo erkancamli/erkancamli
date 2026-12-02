@@ -20,6 +20,12 @@ The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs acc
 
 Following a validator's basis-point commission from Agave to a web3.js caller turned up three gaps: Kit upcast `commissionBps` to a `bigint` and left it out of the types, web3.js dropped it from block and transaction rewards, and web3.js rounded the legacy percent down where Agave rounds up, so two of its own APIs disagreed by one percent.
 
+## [Seeing a holding is not owning it: input selection in Canton's wallet SDK](canton-input-holdings-owner.md)
+
+*canton-network/wallet [#2946](https://github.com/canton-network/wallet/pull/2946), merged.*
+
+Canton's wallet SDK picked transfer inputs from every holding the sender was a stakeholder of. An instrument's admin co-signs all holdings of its instrument, so the V1 path could hand it another party's holding as an input, and the registry rejected the transfer. The V2 path already compared the owner; the fix adds the same one-line check to V1.
+
 ## [Skipped by the canonical chain, missing from the API: non-canonical headers in Lodestar's getBlockHeaders](lodestar-getblockheaders-skipped-slot.md)
 
 *ChainSafe/lodestar [#10646](https://github.com/ChainSafe/lodestar/pull/10646), merged.*
