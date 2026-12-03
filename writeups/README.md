@@ -8,6 +8,12 @@ Longer looks at some of the bugs I have found and fixed, each one traced from th
 
 The batch-settlement voucher verifiers in the TypeScript, Go and Python SDKs accepted signatures the on-chain contract cannot recover (high-s or `v = 0/1`), so a payer could be served and leave the receiver with a voucher whose claim reverts. One such voucher also bricked the whole claim batch. The fix requires the contract-recoverable canonical form (65 bytes, `s <= n/2`, `v` in `{27, 28}`) in all three SDKs.
 
+## [True off chain, reverted on chain: signature encodings in CoFHE's verifyDecryptResult](cofhesdk-verify-decrypt-result.md)
+
+*FhenixProtocol/cofhesdk [#464](https://github.com/FhenixProtocol/cofhesdk/pull/464), merged.*
+
+The SDK's `verifyDecryptResult` promised that `true` means the chain's verifier accepts the signature, but it recovered with viem, which also accepts `v = 0/1` and high `s`, while the TaskManager uses OpenZeppelin's strict `ECDSA.tryRecover`. A genuine signature re-encoded either way passed the SDK and reverted on chain. The fix applies the TaskManager's encoding rules before recovery; I checked both sides by deploying the real TaskManager and calling it with the same bytes.
+
 ## [Masked, not rejected: 2^256 packed as zero in go-ethereum's ABI encoder](go-ethereum-abi-uint-overflow.md)
 
 *ethereum/go-ethereum [#35972](https://github.com/ethereum/go-ethereum/pull/35972), merged.*
