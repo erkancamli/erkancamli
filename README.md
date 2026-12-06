@@ -16,17 +16,27 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 * **ethereum/execution-specs** (Python)
   [#3760](https://github.com/ethereum/execution-specs/pull/3760) keep base fee change gas within the parent gas limit ·
   [#3951](https://github.com/ethereum/execution-specs/pull/3951) resolve `--state.fork BPO4` to the bpo4 module
+* **erigontech/erigon** (Go)
+  [#27220](https://github.com/erigontech/erigon/pull/27220) reject out-of-range *big.Int values when packing integers in the ABI encoder ·
+  [#27221](https://github.com/erigontech/erigon/pull/27221) validate the integer width in ReadInteger before it derives the padding index ·
+  [#27345](https://github.com/erigontech/erigon/pull/27345) count the fGeneric BLAKE2F rounds with a uint64 so 32-bit builds match the assembly path
+* **ethereum/go-ethereum** (Go)
+  [#35972](https://github.com/ethereum/go-ethereum/pull/35972) reject uint values wider than 256 bits when packing instead of silently masking them
 * **foundry-rs/foundry** (Rust)
   [#17509](https://github.com/foundry-rs/foundry/pull/17509) forge fmt: drop the underscores left by zero trimming
 * **ProjectOpenSea/seaport-js** (TypeScript)
   [#1057](https://github.com/ProjectOpenSea/seaport-js/pull/1057) pass fulfillOrder extraData to the zone instead of dropping it (landed in [#1058](https://github.com/ProjectOpenSea/seaport-js/pull/1058)) ·
-  [#1063](https://github.com/ProjectOpenSea/seaport-js/pull/1063) drop expired orders from a batch fulfill instead of failing it
+  [#1063](https://github.com/ProjectOpenSea/seaport-js/pull/1063) drop expired orders from a batch fulfill instead of failing it ·
+  [#1071](https://github.com/ProjectOpenSea/seaport-js/pull/1071) reject tips that cannot be scaled exactly to a partial fill
 * **helius-labs/helius-sdk** (TypeScript)
-  [#389](https://github.com/helius-labs/helius-sdk/pull/389) make ws.close() end the standard subscriptions
+  [#389](https://github.com/helius-labs/helius-sdk/pull/389) make ws.close() end the standard subscriptions ·
+  [#397](https://github.com/helius-labs/helius-sdk/pull/397) type validity proofs and V2 tree accounts as the indexer sends them ·
+  [#407](https://github.com/helius-labs/helius-sdk/pull/407) read the status once more before reporting a confirmation timeout
 * **helius-labs/helius-rust-sdk** (Rust)
   [#247](https://github.com/helius-labs/helius-rust-sdk/pull/247) simulate and preflight smart transactions at the blockhash's commitment ·
   [#248](https://github.com/helius-labs/helius-rust-sdk/pull/248) treat an initialized stake account as fully withdrawable ·
-  [#249](https://github.com/helius-labs/helius-rust-sdk/pull/249) decode validity proofs and V2 tree accounts as the indexer sends them
+  [#249](https://github.com/helius-labs/helius-rust-sdk/pull/249) decode validity proofs and V2 tree accounts as the indexer sends them ·
+  [#250](https://github.com/helius-labs/helius-rust-sdk/pull/250) read the smart-transaction status when a resend is already processed
 * **magicblock-labs/magicblock-validator** (Rust)
   [#1903](https://github.com/magicblock-labs/magicblock-validator/pull/1903) resolve addresses in simulateTransaction inner instructions ·
   [#1904](https://github.com/magicblock-labs/magicblock-validator/pull/1904) accept a config object as the second getBlocks parameter ·
@@ -35,7 +45,8 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
   [#64](https://github.com/tetherto/wdk-utils/pull/64) accept regtest segwit v0 addresses and reject witness versions above 16 ·
   [#66](https://github.com/tetherto/wdk-utils/pull/66) use the lntbs prefix for signet invoices
 * **canton-network/wallet** (TypeScript)
-  [#2945](https://github.com/canton-network/wallet/pull/2945) keep the party hint when registering on additional synchronizers
+  [#2945](https://github.com/canton-network/wallet/pull/2945) keep the party hint when registering on additional synchronizers ·
+  [#2946](https://github.com/canton-network/wallet/pull/2946) only select V1 input holdings the sender owns
 * **StartaleGroup/scs-aa-sdk** (TypeScript)
   [#52](https://github.com/StartaleGroup/scs-aa-sdk/pull/52) ·
   [#58](https://github.com/StartaleGroup/scs-aa-sdk/pull/58) pass ERC-7579 module data on install and build deInitData per module type on uninstall
@@ -75,6 +86,21 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 * **flop-labs/technocore-chat** (Python)
   [#892](https://github.com/flop-labs/technocore-chat/pull/892) send if_absent as a JSON boolean from the WebMCP write_note tool
 
+* **getoptimum/optimum-gateway** (Go)
+  [#245](https://github.com/getoptimum/optimum-gateway/pull/245) log auth_token lines through the final logger
+* **ChainSafe/lodestar** (TypeScript)
+  [#10646](https://github.com/ChainSafe/lodestar/pull/10646) return non-canonical headers at slots the canonical chain skipped ·
+  [#10804](https://github.com/ChainSafe/lodestar/pull/10804) report the finalized block as finalized when read by root
+* **ChainSafe/ssz** (TypeScript)
+  [#574](https://github.com/ChainSafe/ssz/pull/574) reject invalid booleans when deserializing packed arrays from the tree
+* **anza-xyz/kit** (TypeScript)
+  [#2186](https://github.com/anza-xyz/kit/pull/2186) keep the reward commissionBps a number and add it to the response types
+* **solana-foundation/solana-web3.js** (TypeScript)
+  [#4073](https://github.com/solana-foundation/solana-web3.js/pull/4073) round V4 vote account commission basis points up ·
+  [#4074](https://github.com/solana-foundation/solana-web3.js/pull/4074) keep SIMD-0291 commissionBps on block and transaction rewards
+* **tetherto/wdk-wallet-evm-7702-gasless** (JavaScript)
+  [#82](https://github.com/tetherto/wdk-wallet-evm-7702-gasless/pull/82) quote undelegated accounts from the read-only account
+
 **Reported and fixed upstream**
 
 * [ProjectOpenSea/opensea-sdk#2033](https://github.com/ProjectOpenSea/opensea-sdk/issues/2033) batchApproveAssets approved Multicall3 instead of the user when 2 or more approvals were needed
@@ -98,6 +124,7 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 
 **Writing**
 
+* [Zero rounds on a 32-bit node](https://github.com/erkancamli/erkancamli/blob/main/writeups/erigon-blake2b-32bit-rounds.md): a 32-bit integer truncation in Erigon's BLAKE2F precompile, where counting the round argument as an int ran zero rounds for counts of 2^31 or more and split 32-bit nodes from 64-bit ones
 * [A voucher the verifier accepts and the contract cannot](https://github.com/erkancamli/erkancamli/blob/main/writeups/x402-voucher-ecdsa-malleability.md): ECDSA malleability across the x402 batch-settlement SDKs, how an off-chain verifier that accepted high-s and v = 0/1 drifted from the on-chain contract and left receivers with unclaimable vouchers
 * [True off chain, reverted on chain](https://github.com/erkancamli/erkancamli/blob/main/writeups/cofhesdk-verify-decrypt-result.md): signature encodings in Fhenix's CoFHE SDK, where `verifyDecryptResult` used viem's lenient recovery and said yes to signatures the TaskManager's OpenZeppelin check rejects
 * [Masked, not rejected](https://github.com/erkancamli/erkancamli/blob/main/writeups/go-ethereum-abi-uint-overflow.md): a uint overflow in go-ethereum's ABI encoder, where a value of 2^256 or more was silently packed as a different number instead of returning an error

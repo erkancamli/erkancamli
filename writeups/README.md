@@ -2,6 +2,12 @@
 
 Longer looks at some of the bugs I have found and fixed, each one traced from the promise the code made to the test that broke it. The pattern is almost always the same: a doc, a spec, or a sibling implementation states an invariant, and the code quietly does not keep it.
 
+## [Zero rounds on a 32-bit node: a truncated round count in Erigon's BLAKE2F](erigon-blake2b-32bit-rounds.md)
+
+*erigontech/erigon [#27345](https://github.com/erigontech/erigon/pull/27345), merged.*
+
+Erigon's pure-Go BLAKE2b compression counted its rounds with `for i := 0; i < int(rounds); i++`. `int` is 32 bits on a 32-bit build, so a round count of `2^31` or more turned negative and the loop ran zero rounds, returning the input unchanged. On every non-amd64 target this function is the EVM's `BLAKE2F` precompile, so a 32-bit node disagreed with a 64-bit one for a count in `[2^31, 2^32)`. Counting with a `uint64` closed it, matching go-ethereum's own fix.
+
 ## [A voucher the verifier accepts and the contract cannot: ECDSA malleability across the x402 batch-settlement SDKs](x402-voucher-ecdsa-malleability.md)
 
 *x402 [GHSA-5cgh-j82v-jvrj](https://github.com/x402-foundation/x402/security/advisories/GHSA-5cgh-j82v-jvrj) (Moderate, CWE-347), fixed in [#4316](https://github.com/x402-foundation/x402/pull/4316).*
