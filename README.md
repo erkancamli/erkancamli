@@ -114,6 +114,7 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 * [a16z/jolt#1864](https://github.com/a16z/jolt/issues/1864) HomomorphicBatch drew its RLC challenge without binding the commitments
 * [magicblock-labs/magicblock-engine#166](https://github.com/magicblock-labs/magicblock-engine/issues/166) transient account kept a stale prefix after resolving to a larger image
 * [flop-labs/yellowpaper](https://github.com/flop-labs/yellowpaper/issues?q=is%3Aissue+author%3Aerkancamli) spec errata and ambiguities, several corrected in the paper
+* [x402-foundation/x402#4571](https://github.com/x402-foundation/x402/pull/4571) a cooperative refund admitted after the admission lock expired lowered a channel balance while a slow request still committed its voucher charge, leaving the row charged above balance so every claim batch including it reverted (credited, co-author)
 
 **Review findings that landed**
 
@@ -135,6 +136,7 @@ Onchain analyst and content strategist. Most of my code time goes into finding a
 * [Two false claims, one accepted batch](https://github.com/erkancamli/erkancamli/blob/main/writeups/jolt-batch-opening-binding.md): a Fiat-Shamir contract gap in Jolt's batch openings, how I built the forgery through the public API, and why the maintainers fixed the contract instead of the transcript
 * [Verifying a signature is not the same as pinning it](https://github.com/erkancamli/erkancamli/blob/main/writeups/binius64-rs256-signature-malleability.md): RSA signature malleability in a binius64 circuit, where the RS256 verifier skipped the modulus bound that the exponentiation could not see
 * [The bound check that overflowed at the top dimension](https://github.com/erkancamli/erkancamli/blob/main/writeups/binius64-subspace-index-shift-overflow.md): a shift bug in binius64's subspace indexing, where the guard itself overflowed at the one dimension it was meant to allow
+* [A refund that lands mid request](https://github.com/erkancamli/erkancamli/blob/main/writeups/x402-refund-race-batch-settlement.md): a verify-to-commit race in x402 batch settlement, where a cooperative refund admitted after the admission lock expired left a channel charged above its balance and stalled every batch that tried to claim it
 
 **Things I built**
 
